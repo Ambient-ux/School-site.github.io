@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Document</title>
+     <!-- Bootstrap 5 CSS (светлая тема) -->
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+     <!-- Bootstrap Icons (для иконок) -->
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+     <link rel="stylesheet" href="main.css">
+</head>
+<body>
+     
+
+<!-- Верхняя контактная панель (тёмно-серая на белом) -->
+<div class="top-bar d-none d-lg-block"> <!-- скрываем на мобильных, можно и показывать при желании -->
+     <div class="container d-flex justify-content-between align-items-center">
+          <div class="contact-info">
+               <a href="tel:+78001234567"><i class="bi bi-telephone"></i>+7 (800) 123-45-67</a>
+               <a href="mailto:hello@minimal.ru"><i class="bi bi-envelope"></i>hello@minimal.ru</a>
+               <a href="#"><i class="bi bi-geo-alt"></i>г. Владивосток, ул. Главная ?</a>
+          </div>
+          <div class="social-icons">
+               <a href="#" target="_blank"><i class="bi bi-twitter"></i></a>
+               <a href="#" target="_blank"><i class="bi bi-linkedin"></i></a>
+               <a href="#" target="_blank"><i class="bi bi-github"></i></a>
+               <a href="#" target="_blank"><i class="bi bi-instagram"></i></a>
+          </div>
+     </div>
+</div>
+
+<!-- ОСНОВНАЯ ШАПКА (лого, меню, поиск, иконки) -->
+<nav class="navbar navbar-expand-lg">
+     <div class="container">
+          <!-- Логотип -->
+          <a class="navbar-brand" href="#">MINIMAL</a>
+
+          <!-- Кнопка-бургер для мобильных -->
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"
+               aria-controls="navbarMain" aria-expanded="false" aria-label="Toggle navigation">
+               <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <!-- Сворачиваемая часть -->
+          <div class="collapse navbar-collapse" id="navbarMain">
+               <!-- Основное меню (центрируется через justify-content-center) -->
+               <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                         <a class="nav-link active" aria-current="page" href="#">Главная</a>
+                    </li>
+
+                    <!-- Пункт с выпадающим меню: О нас -->
+                    <li class="nav-item dropdown">
+                         <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button"
+                              data-bs-toggle="dropdown" aria-expanded="false">
+                              О нас
+                         </a>
+                         <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                              <li><a class="dropdown-item" href="#">Видение</a></li>
+                              <li><a class="dropdown-item" href="#">Команда</a></li>
+                              <li><a class="dropdown-item" href="#">Опыт</a></li>
+                         </ul>
+                    </li>
+
+                    <!-- Пункт с выпадающим меню: Услуги -->
+                    <li class="nav-item dropdown">
+                         <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button"
+                              data-bs-toggle="dropdown" aria-expanded="false">
+                              Услуги
+                         </a>
+                         <ul class="dropdown-menu" aria-labelledby="servicesDropdown">
+                              <li><a class="dropdown-item" href="#">Веб-разработка</a></li>
+                              <li><a class="dropdown-item" href="#">Дизайн</a></li>
+                              <li><a class="dropdown-item" href="#">Маркетинг</a></li>
+                              <li>
+                                   <hr class="dropdown-divider">
+                              </li>
+                              <li><a class="dropdown-item" href="#">Все услуги</a></li>
+                         </ul>
+                    </li>
+
+                    <li class="nav-item">
+                         <a class="nav-link" href="#">Портфолио</a>
+                    </li>
+                    <li class="nav-item">
+                         <a class="nav-link" href="#">Контакты</a>
+                    </li>
+               </ul>
+
+               <!-- Поисковая форма и иконки действий (справа) -->
+               <div class="d-flex align-items-center flex-wrap flex-lg-nowrap">
+                    <!-- Форма поиска (inline) -->
+                    <form class="search-form" role="search">
+                         <div class="input-group">
+                              <input class="form-control" type="search" placeholder="Поиск..." aria-label="Поиск">
+                              <button class="btn" type="submit"><i class="bi bi-search"></i></button>
+                         </div>
+                    </form>
+
+                    <!-- Иконки профиля и корзины -->
+                    <div class="action-icons d-flex">
+                         <a href="#" class="position-relative">
+                              <i class="bi bi-person"></i>
+                         </a>
+                         <a href="#" class="position-relative">
+                              <i class="bi bi-bag"></i>
+                              <span class="badge">2</span>
+                         </a>
+                    </div>
+               </div>
+          </div>
+     </div>
+</nav>
+
+
+
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+     <div id="liveToast" class="toast" role="alert" aria-live="assertive" aria-atomic="true">
+          <div class="toast-header">
+               <strong class="me-auto">Уведомление</strong>
+               <small>только что</small>
+               <button type="button" class="btn-close" data-bs-dismiss="toast"></button>
+          </div>
+          <div class="toast-body">
+               Спасибо за подписку на новости!
+          </div>
+     </div>
+</div>
+
+<button class="btn btn-outline-secondary" onclick="showToast()">Показать уведомление</button>
+
+
+
+<button type="button" class="btn btn-outline-secondary" data-bs-toggle="tooltip" data-bs-placement="top"
+     title="Это подсказка">
+     Наведи на меня
+</button>
+
+<!-- Основной контент: разделы "О нас" и "Услуги" -->
+<main class="container my-5">
+
+     <section id="about" class="mb-5 pb-5">
+          <div class="text-center mb-5">
+               <h2 class="section-title">О нас</h2>
+               <p class="section-subtitle">Кто мы и чем занимаемся</p>
+          </div>
+          <div class="row align-items-center g-5">
+               <div class="col-lg-6">
+                    <p class="about-text lead">
+                         Мы — команда энтузиастов, объединённых идеей создавать простые и функциональные цифровые
+                         продукты. Наш подход строится на минимализме: ничего лишнего, только нужное.
+                    </p>
+                    <p class="about-text">
+                         С 2015 года мы помогаем бизнесу разного масштаба выходить в онлайн, улучшать пользовательский
+                         опыт и достигать целей с помощью современного дизайна и разработки. Мы верим, что красота — в
+                         простоте, а надёжность — в деталях.
+                    </p>
+                    <p class="about-text">
+                         В нашей команде — опытные дизайнеры, разработчики и маркетологи, которые готовы воплотить самые
+                         смелые идеи.
+                    </p>
+               </div>
+               <div class="col-lg-6">
+                    <div class="row g-4">
+                         <div class="col-md-6">
+                              <div class="feature-card">
+                                   <i class="bi bi-flag feature-icon"></i>
+                                   <h5>Миссия</h5>
+                                   <p class="text-secondary">Делать технологии доступными и понятными, создавая
+                                        продукты, которые решают реальные задачи.</p>
+                              </div>
+                         </div>
+                         <div class="col-md-6">
+                              <div class="feature-card">
+                                   <i class="bi bi-eye feature-icon"></i>
+                                   <h5>Видение</h5>
+                                   <p class="text-secondary">Стать эталоном минималистичного подхода в веб-разработке и
+                                        дизайне.</p>
+                              </div>
+                         </div>
+                         <div class="col-md-6">
+                              <div class="feature-card">
+                                   <i class="bi bi-people feature-icon"></i>
+                                   <h5>Команда</h5>
+                                   <p class="text-secondary">15 специалистов, увлечённых своим делом, работающих
+                                        удалённо из разных городов.</p>
+                              </div>
+                         </div>
+                         <div class="col-md-6">
+                              <div class="feature-card">
+                                   <i class="bi bi-award feature-icon"></i>
+                                   <h5>Опыт</h5>
+                                   <p class="text-secondary">Более 100 успешных проектов для стартапов, малого и
+                                        среднего бизнеса.</p>
+                              </div>
+                         </div>
+                    </div>
+               </div>
+          </div>
+     </section>
+
+     <hr class="my-5">
+
+     <!-- Секция "Услуги" -->
+     <section id="services" class="mb-5 pb-5">
+          <div class="text-center mb-5">
+               <h2 class="section-title">Услуги</h2>
+               <p class="section-subtitle">Что мы предлагаем</p>
+          </div>
+          <div class="row g-4">
+               <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                         <i class="bi bi-code-slash service-icon"></i>
+                         <h3>Веб-разработка</h3>
+                         <p>Создаём сайты любой сложности: от лендингов до интернет-магазинов и корпоративных порталов.
+                              Чистый код, адаптивность, высокая скорость загрузки.</p>
+                         <a href="#" class="text-secondary text-decoration-none">Подробнее <i
+                                   class="bi bi-arrow-right"></i></a>
+                    </div>
+               </div>
+               <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                         <i class="bi bi-pencil service-icon"></i>
+                         <h3>UI/UX дизайн</h3>
+                         <p>Проектируем интуитивно понятные интерфейсы, которые нравятся пользователям. Уделяем внимание
+                              прототипированию и тестированию.</p>
+                         <a href="#" class="text-secondary text-decoration-none">Подробнее <i
+                                   class="bi bi-arrow-right"></i></a>
+                    </div>
+               </div>
+               <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                         <i class="bi bi-graph-up service-icon"></i>
+                         <h3>Интернет-маркетинг</h3>
+                         <p>SEO-продвижение, контекстная реклама, SMM и комплексный аудит. Помогаем привлекать целевой
+                              трафик и увеличивать конверсии.</p>
+                         <a href="#" class="text-secondary text-decoration-none">Подробнее <i
+                                   class="bi bi-arrow-right"></i></a>
+                    </div>
+               </div>
+               <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                         <i class="bi bi-phone service-icon"></i>
+                         <h3>Мобильные приложения</h3>
+                         <p>Разрабатываем нативные и кроссплатформенные приложения под iOS и Android с упором на
+                              простоту и удобство.</p>
+                         <a href="#" class="text-secondary text-decoration-none">Подробнее <i
+                                   class="bi bi-arrow-right"></i></a>
+                    </div>
+               </div>
+               <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                         <i class="bi bi-brush service-icon"></i>
+                         <h3>Брендинг и айдентика</h3>
+                         <p>Помогаем выделиться: разрабатываем логотипы, фирменные стили, гайдлайны и презентационные
+                              материалы.</p>
+                         <a href="#" class="text-secondary text-decoration-none">Подробнее <i
+                                   class="bi bi-arrow-right"></i></a>
+                    </div>
+               </div>
+               <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                         <i class="bi bi-headset service-icon"></i>
+                         <h3>Поддержка и консалтинг</h3>
+                         <p>Техническая поддержка, оптимизация производительности, консультации по развитию цифровых
+                              продуктов.</p>
+                         <a href="#" class="text-secondary text-decoration-none">Подробнее <i
+                                   class="bi bi-arrow-right"></i></a>
+                    </div>
+               </div>
+          </div>
+     </section>
+</main>
+
+<!-- Футер (простой, в тон) -->
+<footer>
+     <div class="container">
+          <p class="mb-0">© 2025 MINIMAL. Все права защищены.</p>
+          <p class="small text-secondary mt-2">г. Владивосток, ул. Главная ? </p>
+     </div>
+</footer>
+
+
+
+
+
+
+
+
+<!-- Bootstrap 5 JS (для работы бургера) -->
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+     <script src="main.js" defer></script>
+</body>
+</html>
